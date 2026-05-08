@@ -1,13 +1,73 @@
- .div1 {
+.div1 {
   display: flex;
-   height: 100vh; 
-} 
+  height: 100vh;
+  overflow: hidden;
+}
+
 .div2 {
   flex: 1;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
 }
+
 .div3 {
   flex: 1;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #061a3a;
+}
+
+/* sidebar wrapper — desktop always visible */
+.sidebar-wrapper {
+  flex-shrink: 0;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .sidebar-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 100;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+
+  .sidebar-wrapper.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99;
+  }
+
+  .div2 {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .div3 {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+  }
 }

@@ -1,4 +1,3 @@
-/* src/components/Sidebar.css (update) */
 
 .sidebar {
   width: 280px;
@@ -7,6 +6,9 @@
   border-right: 1px solid #0f2a5c;
   color: white;
   padding: 20px;
+  overflow-y: auto;
+  flex-shrink: 0; 
+  box-sizing: border-box; 
 }
 
 .sidebar h2 {
@@ -23,14 +25,14 @@
   background: #3bc1ff;
   border: none;
   color: black;
-  font-weight: 700;   /* 🔥 bold */
+  font-weight: 700;   
   font-size: 15px;
   cursor: pointer;
   margin-bottom: 20px;
 }
 .chat-item {
   display: flex;
-  justify-content: space-between;   /* 🔥 pushes X to right */
+  justify-content: space-between;   
   align-items: center;
   padding: 10px 12px;
   border-radius: 10px;
@@ -41,14 +43,14 @@
   margin-top: 8px;
 }
 
-/* active chat like Chat 1 */
+
 .chat-item.active {
   background: #0f2a5c;
-  border: 1px solid #3bc1ff;  /* 👈 border added */
+  border: 1px solid #3bc1ff; 
   color: #e2e8f0;
 }
 
-/* hover */
+
 .chat-item:hover {
   background: #0f2a5c;
 }
@@ -73,4 +75,131 @@
 .delete-btn:hover {
   background: rgba(255, 255, 255, 0.322);
   color: #000000;
+}
+
+.chat-actions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.edit-btn {
+  background: transparent;
+  border: none;
+  color: #545252;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.edit-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #3bc1ff;
+}
+
+.chat-edit-input {
+  flex: 1;
+  background: #0f2a5c;
+  border: 1px solid #3bc1ff;
+  border-radius: 6px;
+  color: white;
+  font-size: 13px;
+  padding: 4px 8px;
+  outline: none;
+  width: 100%;
+}
+
+
+.todo-panel {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.todo-heading {
+  font-size: 13px;
+  font-weight: 600;
+  color: #aaa;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.todo-input-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.todo-input {
+  flex: 1;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: #fff;
+  font-size: 13px;
+}
+
+.todo-add-btn {
+  background: #3b82f6;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 18px;
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 13px;
+  color: #ddd;
+}
+
+.todo-done {
+  text-decoration: line-through;
+  color: #666;
+}
+
+.todo-delete-btn {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.todo-delete-btn:hover {
+  color: #ef4444;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    max-height: 45vh;
+    border-right: none;
+    border-bottom: 1px solid #0f2a5c;
+    padding: 12px;
+    overflow-y: auto;
+  }
+
+  .new-chat {
+    padding: 10px;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+
+  .chat-item {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
 }

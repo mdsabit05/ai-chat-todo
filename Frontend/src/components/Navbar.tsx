@@ -1,15 +1,21 @@
-// src/components/Navbar.tsx
+import { UserButton } from "@clerk/clerk-react";
 import "./Navbar.css";
 
-export default function Navbar() {
-  return (
-    <div className="top-navbar">
-      <h1 className="logo">AI Chat Dashboard</h1>
+type Props = {
+  onMenuClick: () => void;
+};
 
-      <div className="nav-actions">
-        <button className="btn primary">Logout</button>
-        <button className="btn outline">Settings</button>
+export default function Navbar({ onMenuClick }: Props) {
+  return (
+    <nav className="navbar">
+      <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+        {/* hamburger — only visible on mobile */}
+        <button className="hamburger" onClick={onMenuClick}>
+          <span /><span /><span />
+        </button>
+        <span className="navbar-title">AI Chat</span>
       </div>
-    </div>
+      <UserButton afterSignOutUrl="/" />
+    </nav>
   );
 }
